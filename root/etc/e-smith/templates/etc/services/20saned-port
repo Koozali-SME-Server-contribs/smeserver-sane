@@ -1,0 +1,1 @@
+saned          { ${'saned'}{TCPPort} }/tcp               # SANE network scanner daemon

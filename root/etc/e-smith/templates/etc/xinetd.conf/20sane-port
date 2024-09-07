@@ -1,0 +1,16 @@
+{
+return "" unless ( (${'saned'}{'status'} || "disabled") eq "enabled");
+
+$OUT = <<HERE;
+
+service saned
+{
+socket_type = stream
+protocol = tcp
+user = root
+group = saned
+wait = no
+server = /usr/sbin/saned
+}
+HERE
+}
