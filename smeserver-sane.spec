@@ -4,7 +4,7 @@
 
 %define name smeserver-sane
 %define version 0.3
-%define release 3
+%define release 4
 Summary: Set up sane for scanner.
 Name: %{name}
 Version: %{version}
@@ -17,8 +17,8 @@ Source: %{name}-%{version}.tar.xz
 
 BuildRoot: /var/tmp/%{name}-%{version}
 BuildArchitectures: noarch
-BuildRequires: e-smith-devtools >= 1.13.1-03
-Requires: e-smith-release >= 7.1
+BuildRequires: smeserver-devtools >= 1.13.1-03
+Requires: smeserver-release >= 7.1
 Requires: sane-backends >= 1.0.17
 Requires: smeserver-xinetd
 AutoReqProv: no
@@ -27,6 +27,9 @@ AutoReqProv: no
 SANE is a universal scanner interface.
 
 %changelog
+* Sun Sep 08 2024 fix-e-smith-pkg.sh by Trevor Batley <trevor@batley.id.au> 0.3-4.sme
+- Fix e-smith references in smeserver-sane [SME: 12732]
+
 * Sat Sep 07 2024 cvs2git.sh aka Brian Read <brianr@koozali.org> 0.3-3.sme
 - Roll up patches and move to git repo [SME: 12338]
 
