@@ -1,15 +1,19 @@
 {
 return "" unless ( (${'saned'}{'status'} || "disabled") eq "enabled");
+my $port = ${'saned'}{'TCPPort'} || "6566";
 
 $OUT = <<HERE;
 
 service saned
 {
 socket_type = stream
+port        =  $port
 protocol = tcp
 user = root
 group = saned
 wait = no
+type = UNLISTED
+disable = no
 server = /usr/sbin/saned
 }
 HERE

@@ -4,7 +4,7 @@
 
 %define name smeserver-sane
 %define version 0.3
-%define release 4
+%define release 5
 Summary: Set up sane for scanner.
 Name: %{name}
 Version: %{version}
@@ -21,12 +21,17 @@ BuildRequires: smeserver-devtools >= 1.13.1-03
 Requires: smeserver-release >= 7.1
 Requires: sane-backends >= 1.0.17
 Requires: smeserver-xinetd
+Requires: sane-backends-daemon
+# provides  /usr/sbin/saned
 AutoReqProv: no
 
 %description
 SANE is a universal scanner interface.
 
 %changelog
+* Wed Jun 03 2026 Jean-Philippe Pialasse <jpp@koozali.org> 0.3-5.sme
+- import to SME11
+
 * Sun Sep 08 2024 fix-e-smith-pkg.sh by Trevor Batley <trevor@batley.id.au> 0.3-4.sme
 - Fix e-smith references in smeserver-sane [SME: 12732]
 
